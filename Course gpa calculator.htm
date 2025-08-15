@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>IUBAT Semester GPA Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .fade-in {
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .result-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .step-card {
+      transition: all 0.3s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .weight-badge {
+      min-width: 40px;
+      text-align: center;
+    }
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .creator-banner {
+      background: linear-gradient(90deg, #1e40af, #3730a3);
+      color: white;
+    }
+    @media (max-width: 640px) {
+      .input-group {
+        grid-template-columns: 1fr;
+      }
+      .mobile-stack {
+        flex-direction: column;
+      }
+      .mobile-stack > div {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+  <!-- Creator Banner -->
+  <div class="creator-banner text-center py-1">
+    <p class="text-xs font-medium">
+      Made by Tapu karmokar (Dept. of Nursing, IUBAT)
+    </p>
+  </div>
+
+  <div class="container mx-auto px-4 py-6 max-w-6xl">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full mb-3">
+        <i class="fas fa-calculator text-white text-xl"></i>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">IUBAT Semester GPA Calculator</h1>
+      <p class="text-sm md:text-base text-gray-600 max-w-xl mx-auto">Enter your marks for each component to calculate your final GPA with detailed step-by-step breakdown.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Input Form -->
+      <div class="bg-white rounded-2xl shadow-xl p-6 fade-in">
+        <h2 class="text-xl font-semibold text-gray-800 mb-5 flex items-center">
+          <i class="fas fa-edit text-blue-600 mr-2 text-lg"></i>
+          Enter Your Marks
+        </h2>
+        
+        <form id="gpaForm" class="space-y-4">
+          <!-- Component Inputs -->
+          <div class="space-y-3">
+            <!-- Midterm -->
+            <div class="bg-gray-50 p-4 rounded-xl">
+              <div class="flex flex-wrap items-center justify-between mb-3">
+                <label class="block text-sm font-medium text-gray-700 flex items-center">
+                  <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded weight-badge mr-2">25%</span>
+                  <span class="font-medium">Midterm Exam</span>
+                </label>
+              </div>
+              <div class="input-group">
+                <input type="number" id="midtermTotal" placeholder="Total Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"/>
+                <input type="number" id="midtermObtained" placeholder="Obtained Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"/>
+              </div>
+            </div>
+
+            <!-- Interim -->
+            <div class="bg-gray-50 p-4 rounded-xl">
+              <div class="flex flex-wrap items-center justify-between mb-3">
+                <label class="block text-sm font-medium text-gray-700 flex items-center">
+                  <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded weight-badge mr-2">10%</span>
+                  <span class="font-medium">Interim Assessment</span>
+                </label>
+              </div>
+              <div class="input-group">
+                <input type="number" id="interimTotal" placeholder="Total Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"/>
+                <input type="number" id="interimObtained" placeholder="Obtained Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"/>
+              </div>
+            </div>
+
+            <!-- Attendance -->
+            <div class="bg-gray-50 p-4 rounded-xl">
+              <div class="flex flex-wrap items-center justify-between mb-3">
+                <label class="block text-sm font-medium text-gray-700 flex items-center">
+                  <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2 py-1 rounded weight-badge mr-2">5%</span>
+                  <span class="font-medium">Attendance</span>
+                </label>
+              </div>
+              <div class="input-group">
+                <input type="number" id="attendanceTotal" placeholder="Total Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm"/>
+                <input type="number" id="attendanceObtained" placeholder="Obtained Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm"/>
+              </div>
+            </div>
+
+            <!-- Quizzes -->
+            <div class="bg-gray-50 p-4 rounded-xl">
+              <div class="flex flex-wrap items-center justify-between mb-3">
+                <label class="block text-sm font-medium text-gray-700 flex items-center">
+                  <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-1 rounded weight-badge mr-2">5%</span>
+                  <span class="font-medium">Quizzes</span>
+                </label>
+              </div>
+              <div class="input-group">
+                <input type="number" id="quizzesTotal" placeholder="Total Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-sm"/>
+                <input type="number" id="quizzesObtained" placeholder="Obtained Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-sm"/>
+              </div>
+            </div>
+
+            <!-- Presentation & Portfolio -->
+            <div class="bg-gray-50 p-4 rounded-xl">
+              <div class="flex flex-wrap items-center justify-between mb-3">
+                <label class="block text-sm font-medium text-gray-700 flex items-center">
+                  <span class="bg-pink-100 text-pink-800 text-xs font-bold px-2 py-1 rounded weight-badge mr-2">5%</span>
+                  <span class="font-medium">Presentation & Portfolio</span>
+                </label>
+              </div>
+              <div class="input-group">
+                <input type="number" id="presentationTotal" placeholder="Total Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm"/>
+                <input type="number" id="presentationObtained" placeholder="Obtained Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm"/>
+              </div>
+            </div>
+
+            <!-- Final Exam -->
+            <div class="bg-gray-50 p-4 rounded-xl">
+              <div class="flex flex-wrap items-center justify-between mb-3">
+                <label class="block text-sm font-medium text-gray-700 flex items-center">
+                  <span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-1 rounded weight-badge mr-2">50%</span>
+                  <span class="font-medium">Final Exam</span>
+                </label>
+              </div>
+              <div class="input-group">
+                <input type="number" id="finalTotal" placeholder="Total Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"/>
+                <input type="number" id="finalObtained" placeholder="Obtained Marks" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center pt-2">
+            <button type="submit" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-2.5 px-6 rounded-xl shadow-lg transition duration-200 transform hover:scale-105 flex items-center mx-auto text-sm">
+              <i class="fas fa-calculator mr-2"></i>
+              Calculate GPA
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Results and Calculation Process -->
+      <div id="resultSection" class="bg-white rounded-2xl shadow-xl p-6 fade-in hidden">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+          <i class="fas fa-chart-bar text-green-600 mr-2 text-lg"></i>
+          Calculation Results
+        </h2>
+
+        <!-- Final Result -->
+        <div class="result-card text-white rounded-2xl p-5 mb-5">
+          <div class="flex flex-col sm:flex-row justify-between items-center">
+            <div class="mb-3 sm:mb-0">
+              <p class="text-blue-100 text-xs sm:text-sm">Final Percentage</p>
+              <p class="text-2xl sm:text-3xl font-bold" id="finalPercentage">0.00%</p>
+            </div>
+            <div class="text-center">
+              <p class="text-blue-100 text-xs sm:text-sm">Your Grade</p>
+              <p class="text-3xl sm:text-4xl font-bold" id="finalGrade">-</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Calculation -->
+        <div class="space-y-3" id="calculationSteps">
+          <h3 class="text-base font-semibold text-gray-800 mb-3 flex items-center">
+            <i class="fas fa-list-ol text-blue-600 mr-2 text-sm"></i>
+            Step-by-Step Calculation
+          </h3>
+          <!-- Steps will be inserted here by JavaScript -->
+        </div>
+
+        <!-- Grade Information -->
+        <div class="mt-5 p-4 bg-gray-50 rounded-xl">
+          <h4 class="font-semibold text-gray-800 text-sm mb-2">Grade Scale</h4>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="flex justify-between"><span class="font-medium">A+</span> <span>> 80</span></div>
+            <div class="flex justify-between"><span class="font-medium">A</span> <span>75-79</span></div>
+            <div class="flex justify-between"><span class="font-medium">A-</span> <span>70-74</span></div>
+            <div class="flex justify-between"><span class="font-medium">B+</span> <span>65-69</span></div>
+            <div class="flex justify-between"><span class="font-medium">B</span> <span>60-64</span></div>
+            <div class="flex justify-between"><span class="font-medium">C+</span> <span>55-59</span></div>
+            <div class="flex justify-between"><span class="font-medium">C</span> <span>50-54</span></div>
+            <div class="flex justify-between"><span class="font-medium">C-</span> <span>45-49</span></div>
+            <div class="flex justify-between"><span class="font-medium">D</span> <span>40-44</span></div>
+            <div class="flex justify-between"><span class="font-medium">F</span> <span>< 40</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="text-center mt-8 bg-white rounded-2xl shadow-xl p-8 max-w-md mx-auto">
+      <div class="text-gray-400 mb-3">
+        <i class="fas fa-clipboard-list text-4xl"></i>
+      </div>
+      <h3 class="text-lg font-semibold text-gray-600 mb-1">Calculate Your GPA</h3>
+      <p class="text-xs text-gray-500">Enter your marks and see your results with detailed calculation steps.</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("gpaForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const components = [
+        { name: "Midterm Exam", totalId: "midtermTotal", obtainedId: "midtermObtained", weight: 0.25, color: "blue" },
+        { name: "Interim Assessment", totalId: "interimTotal", obtainedId: "interimObtained", weight: 0.10, color: "green" },
+        { name: "Attendance", totalId: "attendanceTotal", obtainedId: "attendanceObtained", weight: 0.05, color: "purple" },
+        { name: "Quizzes", totalId: "quizzesTotal", obtainedId: "quizzesObtained", weight: 0.05, color: "yellow" },
+        { name: "Presentation & Portfolio", totalId: "presentationTotal", obtainedId: "presentationObtained", weight: 0.05, color: "pink" },
+        { name: "Final Exam", totalId: "finalTotal", obtainedId: "finalObtained", weight: 0.50, color: "red" }
+      ];
+
+      let finalPercentage = 0;
+      let valid = true;
+      let calculationSteps = [];
+
+      components.forEach(comp => {
+        const total = parseFloat(document.getElementById(comp.totalId).value);
+        const obtained = parseFloat(document.getElementById(comp.obtainedId).value);
+
+        if (isNaN(total) || isNaN(obtained) || total <= 0 || obtained < 0 || obtained > total) {
+          alert(`Please enter valid marks for ${comp.name}.`);
+          valid = false;
+          return;
+        }
+
+        const percentage = (obtained / total) * 100;
+        const weightedScore = percentage * comp.weight;
+        finalPercentage += weightedScore;
+
+        calculationSteps.push({
+          ...comp,
+          rawPercentage: percentage.toFixed(2),
+          weightedScore: weightedScore.toFixed(2)
+        });
+      });
+
+      if (!valid) return;
+
+      finalPercentage = Math.round(finalPercentage * 100) / 100;
+
+      let grade;
+      if (finalPercentage > 80) grade = "A+";
+      else if (finalPercentage >= 75) grade = "A";
+      else if (finalPercentage >= 70) grade = "A-";
+      else if (finalPercentage >= 65) grade = "B+";
+      else if (finalPercentage >= 60) grade = "B";
+      else if (finalPercentage >= 55) grade = "C+";
+      else if (finalPercentage >= 50) grade = "C";
+      else if (finalPercentage >= 45) grade = "C-";
+      else if (finalPercentage >= 40) grade = "D";
+      else grade = "F";
+
+      // Update result section
+      document.getElementById("finalPercentage").textContent = `${finalPercentage}%`;
+      document.getElementById("finalGrade").textContent = grade;
+      
+      // Show result section and hide empty state
+      document.getElementById("resultSection").classList.remove("hidden");
+      document.getElementById("emptyState").classList.add("hidden");
+
+      // Generate calculation steps
+      const stepsContainer = document.getElementById("calculationSteps");
+      stepsContainer.innerHTML = '<h3 class="text-base font-semibold text-gray-800 mb-3 flex items-center"><i class="fas fa-list-ol text-blue-600 mr-2 text-sm"></i>Step-by-Step Calculation</h3>';
+      
+      calculationSteps.forEach((step, index) => {
+        const stepElement = document.createElement("div");
+        stepElement.className = "step-card bg-gray-50 p-3 rounded-xl border-l-4 border-" + step.color + "-500";
+        stepElement.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center mb-2">
+            <h4 class="font-semibold text-gray-800 text-sm">${step.name}</h4>
+            <span class="bg-${step.color}-100 text-${step.color}-800 text-xs font-bold px-2 py-1 rounded weight-badge">${(step.weight * 100)}%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <span class="text-gray-600">Marks:</span>
+              <span class="font-medium"> ${document.getElementById(step.obtainedId).value}/${document.getElementById(step.totalId).value}</span>
+            </div>
+            <div>
+              <span class="text-gray-600">Percentage:</span>
+              <span class="font-medium">${step.rawPercentage}%</span>
+            </div>
+            <div>
+              <span class="text-gray-600">Weighted Score:</span>
+              <span class="font-bold text-${step.color}-600">${step.weightedScore}</span>
+            </div>
+          </div>
+        `;
+        stepsContainer.appendChild(stepElement);
+      });
+
+      // Add total calculation
+      const totalElement = document.createElement("div");
+      totalElement.className = "step-card bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded-xl border-l-4 border-green-500 mt-3";
+      totalElement.innerHTML = `
+        <div class="flex flex-wrap justify-between items-center">
+          <h4 class="font-bold text-green-800 text-sm">Total Final Percentage</h4>
+          <div class="text-right">
+            <div class="text-xl font-bold text-green-700">${finalPercentage}%</div>
+            <div class="text-xs text-green-600">Grade: <span class="font-bold">${grade}</span></div>
+          </div>
+        </div>
+      `;
+      stepsContainer.appendChild(totalElement);
+    });
+  </script>
+</body>
+</html>
